@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alien Guy - Just a Chill Alien $ALIENGUY</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a1a;
+            --bg-section: #0d0d2b;
+            --bg-card: #141438;
+            --green-neon: #39ff14;
+            --green-light: #7fff00;
+            --green-dark: #2ecc40;
+            --purple: #7b2ff7;
+            --purple-light: #a855f7;
+            --pink: #ff2d95;
+            --cyan: #00f0ff;
+            --yellow: #ffe600;
+            --text-white: #f0f0f0;
+            --text-gray: #a0a0b8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Comic Neue', cursive, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* ===== STARS BACKGROUND ===== */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(10, 10, 26, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(57, 255, 20, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 10px 40px;
+            background: rgba(10, 10, 26, 0.95);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-logo-icon {
+            width: 40px;
+            height: 40px;
+        }
+
+        .nav-logo-text {
+            font-family: 'Bangers', cursive;
+            font-size: 1.8rem;
+            color: var(--green-neon);
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--green-neon);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--green-neon);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-btn {
+            background: var(--green-neon);
+            color: var(--bg-dark);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-family: 'Comic Neue', cursive;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid var(--green-neon);
+        }
+
+        .nav-btn:hover {
+            background: transparent;
+            color: var(--green-neon);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-toggle span {
+            width: 28px;
+            height: 3px;
+            background: var(--green-neon);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* ===== MARQUEE ===== */
+        .marquee-wrapper {
+            background: var(--green-neon);
+            padding: 10px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            margin-top: 70px;
+        }
+
+        .marquee-content {
+            display: inline-flex;
+            animation: marquee 20s linear infinite;
+        }
+
+        .marquee-content span {
+            font-family: 'Bangers', cursive;
+            font-size: 1.2rem;
+            color: var(--bg-dark);
+            padding: 0 30px;
+            letter-spacing: 2px;
+        }
+
+        .marquee-content span::after {
+            content: ' \1F47D';
+            margin-left: 10px;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 40px 80px;
+            overflow: hidden;
+        }
+
+        .hero-bg-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(150px);
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .hero-bg-glow.glow-1 {
+            background: var(--green-neon);
+            top: 10%;
+            left: 10%;
+        }
+
+        .hero-bg-glow.glow-2 {
+            background: var(--purple);
+            bottom: 10%;
+            right: 10%;
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 550px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(57, 255, 20, 0.1);
+            border: 1px solid rgba(57, 255, 20, 0.3);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--green-neon);
+            margin-bottom: 20px;
+            animation: pulse-badge 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-badge {
+            0%, 100% { box-shadow: 0 0 5px rgba(57, 255, 20, 0.2); }
+            50% { box-shadow: 0 0 20px rgba(57, 255, 20, 0.4); }
+        }
+
+        .hero-title {
+            font-family: 'Bangers', cursive;
+            font-size: 4.5rem;
+            line-height: 1.05;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .hero-title .highlight {
+            color: var(--green-neon);
+            text-shadow: 0 0 30px rgba(57, 255, 20, 0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--green-neon);
+            color: var(--bg-dark);
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-family: 'Bangers', cursive;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid var(--green-neon);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--green-neon);
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-white);
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-family: 'Bangers', cursive;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid var(--purple);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--purple);
+            color: white;
+            box-shadow: 0 0 30px rgba(123, 47, 247, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-alien {
+            width: 420px;
+            height: auto;
+            animation: float 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 40px rgba(57, 255, 20, 0.4));
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-ring {
+            position: absolute;
+            border: 2px solid rgba(57, 255, 20, 0.15);
+            border-radius: 50%;
+            animation: ring-pulse 3s ease-in-out infinite;
+        }
+
+        .hero-ring:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            animation-delay: 0s;
+        }
+
+        .hero-ring:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            animation-delay: 0.5s;
+        }
+
+        .hero-ring:nth-child(3) {
+            width: 500px;
+            height: 500px;
+            animation-delay: 1s;
+        }
+
+        @keyframes ring-pulse {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* ===== CONTRACT ADDRESS ===== */
+        .contract-section {
+            background: var(--bg-section);
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid rgba(57, 255, 20, 0.1);
+            border-bottom: 1px solid rgba(57, 255, 20, 0.1);
+        }
+
+        .contract-label {
+            font-family: 'Bangers', cursive;
+            font-size: 1.1rem;
+            color: var(--green-neon);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .contract-address {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-card);
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: 1px solid rgba(57, 255, 20, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .contract-address:hover {
+            border-color: var(--green-neon);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.2);
+        }
+
+        .contract-address code {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.7rem;
+            color: var(--text-gray);
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: var(--green-neon);
+            border: none;
+            color: var(--bg-dark);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Comic Neue', cursive;
+        }
+
+        .copy-btn:hover {
+            opacity: 0.8;
+        }
+
+        /* ===== ABOUT ===== */
+        .about {
+            position: relative;
+            padding: 100px 40px;
+            overflow: hidden;
+        }
+
+        .section-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Bangers', cursive;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .section-title .highlight {
+            color: var(--green-neon);
+            text-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 1.15rem;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-image {
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-alien {
+            width: 350px;
+            animation: float 5s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(57, 255, 20, 0.3));
+        }
+
+        .about-content h3 {
+            font-family: 'Bangers', cursive;
+            font-size: 2rem;
+            margin-bottom: 16px;
+            color: var(--green-neon);
+            letter-spacing: 2px;
+        }
+
+        .about-content p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+        }
+
+        .about-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .about-tag {
+            background: rgba(57, 255, 20, 0.08);
+            border: 1px solid rgba(57, 255, 20, 0.2);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--green-neon);
+        }
+
+        /* ===== SECOND MARQUEE ===== */
+        .marquee-wrapper-2 {
+            background: var(--purple);
+            padding: 10px 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-content-2 {
+            display: inline-flex;
+            animation: marquee 15s linear infinite reverse;
+        }
+
+        .marquee-content-2 span {
+            font-family: 'Bangers', cursive;
+            font-size: 1.2rem;
+            color: white;
+            padding: 0 30px;
+            letter-spacing: 2px;
+        }
+
+        /* ===== HOW TO BUY ===== */
+        .how-to-buy {
+            background: var(--bg-section);
+            padding: 100px 40px;
+            position: relative;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            padding: 36px 28px;
+            border-radius: 20px;
+            border: 1px solid rgba(57, 255, 20, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--green-neon), var(--purple));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(57, 255, 20, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .step-card:hover::before {
+            opacity: 1;
+        }
+
+        .step-number {
+            font-family: 'Bangers', cursive;
+            font-size: 3rem;
+            color: var(--green-neon);
+            opacity: 0.3;
+            margin-bottom: 10px;
+        }
+
+        .step-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .step-card h3 {
+            font-family: 'Bangers', cursive;
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .step-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ===== TOKENOMICS ===== */
+        .tokenomics {
+            padding: 100px 40px;
+            position: relative;
+        }
+
+        .token-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .token-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .token-circle {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--green-neon) 0deg 252deg,
+                var(--purple) 252deg 324deg,
+                var(--pink) 324deg 360deg
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 60px rgba(57, 255, 20, 0.2);
+            animation: slow-spin 20s linear infinite;
+        }
+
+        @keyframes slow-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .token-circle-inner {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .token-circle-inner span {
+            font-family: 'Bangers', cursive;
+            font-size: 1.6rem;
+            color: var(--green-neon);
+            letter-spacing: 2px;
+        }
+
+        .token-circle-inner small {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+        }
+
+        .token-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .token-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: var(--bg-card);
+            padding: 20px 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(57, 255, 20, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .token-item:hover {
+            border-color: rgba(57, 255, 20, 0.3);
+            transform: translateX(8px);
+        }
+
+        .token-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .token-item-text h4 {
+            font-family: 'Bangers', cursive;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .token-item-text p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* ===== COMMUNITY ===== */
+        .community {
+            background: var(--bg-section);
+            padding: 100px 40px;
+            text-align: center;
+        }
+
+        .social-grid {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .social-card {
+            background: var(--bg-card);
+            padding: 30px 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(57, 255, 20, 0.1);
+            text-decoration: none;
+            color: var(--text-white);
+            transition: all 0.3s ease;
+            min-width: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .social-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--green-neon);
+            box-shadow: 0 20px 40px rgba(57, 255, 20, 0.15);
+        }
+
+        .social-icon {
+            font-size: 2.5rem;
+        }
+
+        .social-card h4 {
+            font-family: 'Bangers', cursive;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .social-card p {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+        }
+
+        /* ===== MEME SECTION ===== */
+        .meme-section {
+            padding: 100px 40px;
+            text-align: center;
+        }
+
+        .meme-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .meme-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid rgba(57, 255, 20, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .meme-card:hover {
+            transform: scale(1.05);
+            border-color: var(--green-neon);
+            box-shadow: 0 20px 40px rgba(57, 255, 20, 0.15);
+        }
+
+        .meme-alien {
+            width: 100%;
+            max-width: 200px;
+            filter: drop-shadow(0 0 20px rgba(57, 255, 20, 0.3));
+        }
+
+        /* ===== DISCLAIMER ===== */
+        .disclaimer-bar {
+            background: rgba(57, 255, 20, 0.05);
+            padding: 20px 40px;
+            text-align: center;
+            border-top: 1px solid rgba(57, 255, 20, 0.1);
+        }
+
+        .disclaimer-bar p {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--bg-dark);
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid rgba(57, 255, 20, 0.1);
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .footer-logo-text {
+            font-family: 'Bangers', cursive;
+            font-size: 1.6rem;
+            color: var(--green-neon);
+            letter-spacing: 2px;
+        }
+
+        .footer p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 16px;
+        }
+
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--green-neon);
+        }
+
+        /* ===== FLOATING ALIENS ===== */
+        .floating-alien {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.06;
+        }
+
+        .floating-alien.fa-1 {
+            top: 20%;
+            right: -50px;
+            width: 200px;
+            animation: float-side 8s ease-in-out infinite;
+        }
+
+        .floating-alien.fa-2 {
+            bottom: 15%;
+            left: -30px;
+            width: 150px;
+            animation: float-side 6s ease-in-out infinite reverse;
+        }
+
+        @keyframes float-side {
+            0%, 100% { transform: translateX(0) rotate(-5deg); }
+            50% { transform: translateX(20px) rotate(5deg); }
+        }
+
+        /* ===== UFO CURSOR TRAIL ===== */
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green-neon);
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s;
+            box-shadow: 0 0 6px var(--green-neon);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text {
+                max-width: 100%;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-alien {
+                width: 300px;
+            }
+
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .token-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .meme-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 20px;
+            }
+
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: rgba(10, 10, 26, 0.98);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 30px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .hero {
+                padding: 100px 20px 60px;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .hero-alien {
+                width: 250px;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .meme-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .contract-address code {
+                font-size: 0.5rem;
+            }
+
+            .social-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* ===== SCROLL REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Stars Background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Floating background aliens -->
+    <svg class="floating-alien fa-1" viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="100" cy="80" rx="75" ry="80" fill="#39ff14"/>
+        <ellipse cx="70" cy="70" rx="22" ry="28" fill="#000"/>
+        <ellipse cx="130" cy="70" rx="22" ry="28" fill="#000"/>
+        <ellipse cx="70" cy="68" rx="8" ry="10" fill="#fff" opacity="0.7"/>
+        <ellipse cx="130" cy="68" rx="8" ry="10" fill="#fff" opacity="0.7"/>
+        <ellipse cx="100" cy="110" rx="12" ry="5" fill="#2ecc40"/>
+        <rect x="80" y="155" width="40" height="60" rx="10" fill="#39ff14"/>
+        <rect x="70" y="210" width="18" height="40" rx="8" fill="#39ff14"/>
+        <rect x="112" y="210" width="18" height="40" rx="8" fill="#39ff14"/>
+        <rect x="55" y="165" width="30" height="12" rx="6" fill="#39ff14" transform="rotate(-20,70,171)"/>
+        <rect x="115" y="165" width="30" height="12" rx="6" fill="#39ff14" transform="rotate(20,130,171)"/>
+    </svg>
+
+    <svg class="floating-alien fa-2" viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="100" cy="80" rx="75" ry="80" fill="#39ff14"/>
+        <ellipse cx="70" cy="70" rx="22" ry="28" fill="#000"/>
+        <ellipse cx="130" cy="70" rx="22" ry="28" fill="#000"/>
+        <ellipse cx="70" cy="68" rx="8" ry="10" fill="#fff" opacity="0.7"/>
+        <ellipse cx="130" cy="68" rx="8" ry="10" fill="#fff" opacity="0.7"/>
+        <ellipse cx="100" cy="110" rx="12" ry="5" fill="#2ecc40"/>
+        <rect x="80" y="155" width="40" height="60" rx="10" fill="#39ff14"/>
+        <rect x="70" y="210" width="18" height="40" rx="8" fill="#39ff14"/>
+        <rect x="112" y="210" width="18" height="40" rx="8" fill="#39ff14"/>
+    </svg>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo">
+            <svg class="nav-logo-icon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="100" cy="100" rx="75" ry="80" fill="#39ff14"/>
+                <ellipse cx="75" cy="90" rx="20" ry="26" fill="#000"/>
+                <ellipse cx="125" cy="90" rx="20" ry="26" fill="#000"/>
+                <ellipse cx="75" cy="88" rx="7" ry="9" fill="#fff" opacity="0.7"/>
+                <ellipse cx="125" cy="88" rx="7" ry="9" fill="#fff" opacity="0.7"/>
+                <path d="M85 130 Q100 142 115 130" stroke="#2ecc40" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+            <span class="nav-logo-text">ALIEN GUY</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#howtobuy">How to Buy</a></li>
+            <li><a href="#tokenomics">Tokenomics</a></li>
+            <li><a href="#community">Community</a></li>
+            <li><a href="#" class="nav-btn">Buy Now</a></li>
+        </ul>
+        <div class="mobile-toggle" id="mobileToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Marquee -->
+    <div class="marquee-wrapper">
+        <div class="marquee-content">
+            <span>$ALIENGUY</span>
+            <span>JUST A CHILL ALIEN</span>
+            <span>$ALIENGUY</span>
+            <span>NO STRESS JUST VIBES</span>
+            <span>$ALIENGUY</span>
+            <span>OUT OF THIS WORLD</span>
+            <span>$ALIENGUY</span>
+            <span>JUST A CHILL ALIEN</span>
+            <span>$ALIENGUY</span>
+            <span>NO STRESS JUST VIBES</span>
+            <span>$ALIENGUY</span>
+            <span>OUT OF THIS WORLD</span>
+            <span>$ALIENGUY</span>
+            <span>JUST A CHILL ALIEN</span>
+            <span>$ALIENGUY</span>
+            <span>NO STRESS JUST VIBES</span>
+            <span>$ALIENGUY</span>
+            <span>OUT OF THIS WORLD</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-glow glow-1"></div>
+        <div class="hero-bg-glow glow-2"></div>
+        <div class="hero-container">
+            <div class="hero-text">
+                <div class="hero-badge">Solana Meme Token</div>
+                <h1 class="hero-title">
+                    JUST A <span class="highlight">CHILL</span><br>
+                    <span class="highlight">ALIEN</span> GUY
+                </h1>
+                <p class="hero-subtitle">
+                    He's not from this planet, but he's vibing like he owns it.
+                    No abductions, no probes&mdash;just a chill alien who doesn't
+                    sweat the small stuff. The universe is chaos, but this guy?
+                    He's just chilling.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary">Buy $ALIENGUY</a>
+                    <a href="#about" class="btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-ring"></div>
+                <div class="hero-ring"></div>
+                <div class="hero-ring"></div>
+                <!-- Main Alien Character SVG -->
+                <svg class="hero-alien" viewBox="0 0 400 550" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Aura glow -->
+                    <defs>
+                        <radialGradient id="aura" cx="50%" cy="40%" r="50%">
+                            <stop offset="0%" stop-color="#39ff14" stop-opacity="0.15"/>
+                            <stop offset="100%" stop-color="#39ff14" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="headGrad" cx="50%" cy="40%" r="55%">
+                            <stop offset="0%" stop-color="#5aff3a"/>
+                            <stop offset="70%" stop-color="#39ff14"/>
+                            <stop offset="100%" stop-color="#28c40e"/>
+                        </radialGradient>
+                        <radialGradient id="bodyGrad" cx="50%" cy="30%" r="60%">
+                            <stop offset="0%" stop-color="#42ff22"/>
+                            <stop offset="100%" stop-color="#30d912"/>
+                        </radialGradient>
+                        <radialGradient id="eyeShine" cx="35%" cy="30%" r="50%">
+                            <stop offset="0%" stop-color="#333"/>
+                            <stop offset="100%" stop-color="#000"/>
+                        </radialGradient>
+                    </defs>
+                    <ellipse cx="200" cy="250" rx="180" ry="200" fill="url(#aura)"/>
+
+                    <!-- Left Arm (behind body) -->
+                    <path d="M130 310 Q95 330 85 360 Q80 380 100 375 Q110 365 125 340" fill="url(#bodyGrad)" stroke="#28c40e" stroke-width="1"/>
+                    <!-- Right Arm (behind body) -->
+                    <path d="M270 310 Q305 330 315 360 Q320 380 300 375 Q290 365 275 340" fill="url(#bodyGrad)" stroke="#28c40e" stroke-width="1"/>
+
+                    <!-- Body -->
+                    <path d="M155 280 Q150 290 148 340 Q145 390 155 410 Q170 435 200 440 Q230 435 245 410 Q255 390 252 340 Q250 290 245 280" fill="url(#bodyGrad)" stroke="#28c40e" stroke-width="1"/>
+
+                    <!-- Jeans / Shorts -->
+                    <path d="M155 395 Q150 410 152 440 L152 470 Q155 480 170 480 L180 480 Q190 478 192 470 L195 440 Q197 435 200 435 Q203 435 205 440 L208 470 Q210 478 220 480 L230 480 Q245 480 248 470 L248 440 Q250 410 245 395 Q230 435 200 440 Q170 435 155 395Z" fill="#3355aa" stroke="#2244aa" stroke-width="1"/>
+
+                    <!-- Shoes/Feet -->
+                    <ellipse cx="170" cy="488" rx="24" ry="12" fill="#cc2222" stroke="#aa1111" stroke-width="1"/>
+                    <ellipse cx="230" cy="488" rx="24" ry="12" fill="#cc2222" stroke="#aa1111" stroke-width="1"/>
+
+                    <!-- T-shirt collar lines -->
+                    <path d="M175 285 Q200 300 225 285" stroke="#28c40e" stroke-width="1.5" fill="none" opacity="0.5"/>
+
+                    <!-- Head (large) -->
+                    <ellipse cx="200" cy="170" rx="120" ry="130" fill="url(#headGrad)" stroke="#28c40e" stroke-width="1"/>
+
+                    <!-- Left Eye -->
+                    <ellipse cx="160" cy="160" rx="38" ry="48" fill="url(#eyeShine)"/>
+                    <ellipse cx="155" cy="152" rx="12" ry="16" fill="#fff" opacity="0.6"/>
+                    <ellipse cx="168" cy="172" rx="5" ry="6" fill="#fff" opacity="0.3"/>
+
+                    <!-- Right Eye -->
+                    <ellipse cx="240" cy="160" rx="38" ry="48" fill="url(#eyeShine)"/>
+                    <ellipse cx="235" cy="152" rx="12" ry="16" fill="#fff" opacity="0.6"/>
+                    <ellipse cx="248" cy="172" rx="5" ry="6" fill="#fff" opacity="0.3"/>
+
+                    <!-- Smile -->
+                    <path d="M175 220 Q200 245 225 220" stroke="#28c40e" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+                    <!-- Antenna -->
+                    <line x1="200" y1="42" x2="200" y2="15" stroke="#28c40e" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="200" cy="10" r="8" fill="#39ff14">
+                        <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="200" cy="10" r="12" fill="none" stroke="#39ff14" stroke-width="1" opacity="0.3">
+                        <animate attributeName="r" values="12;20;12" dur="2s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0.3;0;0.3" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contract Address -->
+    <div class="contract-section reveal">
+        <div class="contract-label">CONTRACT ADDRESS</div>
+        <div class="contract-address" onclick="copyAddress()" id="contractAddr">
+            <code>ALi3NgUy...ChILLpump</code>
+            <button class="copy-btn" id="copyBtn">COPY</button>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-container">
+            <h2 class="section-title reveal"><span class="highlight">WHO</span> IS ALIEN GUY?</h2>
+            <p class="section-subtitle reveal">He traveled billions of light-years just to tell you one thing: relax.</p>
+            <div class="about-grid">
+                <div class="about-image reveal">
+                    <!-- About Alien - Sunglasses variant -->
+                    <svg class="about-alien" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="headGrad2" cx="50%" cy="40%" r="55%">
+                                <stop offset="0%" stop-color="#5aff3a"/>
+                                <stop offset="70%" stop-color="#39ff14"/>
+                                <stop offset="100%" stop-color="#28c40e"/>
+                            </radialGradient>
+                        </defs>
+                        <!-- Body -->
+                        <path d="M155 260 Q150 270 148 320 Q145 370 155 390 Q170 415 200 420 Q230 415 245 390 Q255 370 252 320 Q250 270 245 260" fill="url(#headGrad2)" stroke="#28c40e" stroke-width="1"/>
+                        <!-- Arms -->
+                        <path d="M130 290 Q90 300 75 330 Q70 345 85 345 Q100 340 125 320" fill="url(#headGrad2)" stroke="#28c40e" stroke-width="1"/>
+                        <path d="M270 290 Q310 300 325 330 Q330 345 315 345 Q300 340 275 320" fill="url(#headGrad2)" stroke="#28c40e" stroke-width="1"/>
+                        <!-- Pants -->
+                        <path d="M155 375 Q152 400 155 440 Q158 450 175 450 L185 450 Q192 448 192 440 L195 415 Q200 412 205 415 L208 440 Q208 448 215 450 L225 450 Q242 450 245 440 Q248 400 245 375 Q230 410 200 420 Q170 410 155 375Z" fill="#3355aa"/>
+                        <!-- Feet -->
+                        <ellipse cx="170" cy="458" rx="22" ry="10" fill="#cc2222"/>
+                        <ellipse cx="230" cy="458" rx="22" ry="10" fill="#cc2222"/>
+                        <!-- Head -->
+                        <ellipse cx="200" cy="155" rx="115" ry="125" fill="url(#headGrad2)" stroke="#28c40e" stroke-width="1"/>
+                        <!-- Sunglasses -->
+                        <rect x="115" y="125" width="75" height="50" rx="10" fill="#111" stroke="#333" stroke-width="2"/>
+                        <rect x="210" y="125" width="75" height="50" rx="10" fill="#111" stroke="#333" stroke-width="2"/>
+                        <line x1="190" y1="150" x2="210" y2="150" stroke="#333" stroke-width="3"/>
+                        <rect x="120" y="133" width="20" height="12" rx="3" fill="#fff" opacity="0.15"/>
+                        <rect x="215" y="133" width="20" height="12" rx="3" fill="#fff" opacity="0.15"/>
+                        <!-- Smile -->
+                        <path d="M175 205 Q200 230 225 205" stroke="#28c40e" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <!-- Peace sign hand -->
+                        <g transform="translate(320, 310) rotate(10)">
+                            <circle cx="0" cy="0" r="15" fill="url(#headGrad2)" stroke="#28c40e" stroke-width="1"/>
+                            <rect x="-4" y="-40" width="7" height="30" rx="3" fill="url(#headGrad2)" stroke="#28c40e" stroke-width="0.5"/>
+                            <rect x="6" y="-38" width="7" height="28" rx="3" fill="url(#headGrad2)" stroke="#28c40e" stroke-width="0.5" transform="rotate(15, 9, -24)"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="about-content reveal">
+                    <h3>THE CHILLEST BEING IN THE GALAXY</h3>
+                    <p>
+                        Alien Guy isn't here to conquer your planet. He's not interested
+                        in your governments, your wars, or your drama. He crossed the
+                        entire cosmos because he heard Earth has great memes and decent wifi.
+                    </p>
+                    <p>
+                        Our mission is to spread intergalactic chill vibes to every corner
+                        of the blockchain. Through the Alien Guy movement, we're proving
+                        that even beings from another dimension know that the best strategy
+                        in a chaotic universe is to simply... not stress about it.
+                    </p>
+                    <p><strong style="color: var(--green-neon);">No stress. No probes. Just vibes.</strong></p>
+                    <div class="about-tags">
+                        <span class="about-tag">Zero Tax</span>
+                        <span class="about-tag">LP Burned</span>
+                        <span class="about-tag">Contract Renounced</span>
+                        <span class="about-tag">Community Driven</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee 2 -->
+    <div class="marquee-wrapper-2">
+        <div class="marquee-content-2">
+            <span>NO STRESS</span>
+            <span>JUST VIBES</span>
+            <span>INTERGALACTIC CHILL</span>
+            <span>$ALIENGUY</span>
+            <span>TO THE MOON AND BEYOND</span>
+            <span>NO STRESS</span>
+            <span>JUST VIBES</span>
+            <span>INTERGALACTIC CHILL</span>
+            <span>$ALIENGUY</span>
+            <span>TO THE MOON AND BEYOND</span>
+            <span>NO STRESS</span>
+            <span>JUST VIBES</span>
+            <span>INTERGALACTIC CHILL</span>
+            <span>$ALIENGUY</span>
+            <span>TO THE MOON AND BEYOND</span>
+        </div>
+    </div>
+
+    <!-- How to Buy -->
+    <section class="how-to-buy" id="howtobuy">
+        <div class="section-container">
+            <h2 class="section-title reveal">HOW TO <span class="highlight">BUY</span></h2>
+            <p class="section-subtitle reveal">Getting your hands on $ALIENGUY is easier than getting abducted.</p>
+            <div class="steps-grid">
+                <div class="step-card reveal">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">👛</div>
+                    <h3>Create a Wallet</h3>
+                    <p>Download Phantom or your favorite Solana wallet from the App Store or Google Play. Desktop users can get the Chrome extension.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">💰</div>
+                    <h3>Get Some SOL</h3>
+                    <p>Make sure you have SOL in your wallet. Buy it directly on Phantom, transfer from another wallet, or purchase on an exchange.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">🔗</div>
+                    <h3>Connect to Jupiter</h3>
+                    <p>Head over to Jupiter, connect your wallet, and paste the $ALIENGUY token address. Select your trade and confirm.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-number">04</div>
+                    <div class="step-icon">👽</div>
+                    <h3>Swap for $ALIENGUY</h3>
+                    <p>Switch your SOL for $ALIENGUY. Zero taxes, so no need to worry about slippage. Welcome aboard, space traveler!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tokenomics -->
+    <section class="tokenomics" id="tokenomics">
+        <div class="section-container">
+            <h2 class="section-title reveal"><span class="highlight">TOKEN</span>OMICS</h2>
+            <p class="section-subtitle reveal">Simple. Transparent. Intergalactic.</p>
+            <div class="token-grid">
+                <div class="token-visual reveal">
+                    <div class="token-circle">
+                        <div class="token-circle-inner">
+                            <span>$ALIENGUY</span>
+                            <small>Total Supply</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="token-info reveal">
+                    <div class="token-item">
+                        <div class="token-dot" style="background: var(--green-neon);"></div>
+                        <div class="token-item-text">
+                            <h4>70% - Liquidity Pool</h4>
+                            <p>Locked and burned forever. No rug pulls in this galaxy.</p>
+                        </div>
+                    </div>
+                    <div class="token-item">
+                        <div class="token-dot" style="background: var(--purple);"></div>
+                        <div class="token-item-text">
+                            <h4>20% - Community & Airdrops</h4>
+                            <p>Rewards for the chillest aliens in the community.</p>
+                        </div>
+                    </div>
+                    <div class="token-item">
+                        <div class="token-dot" style="background: var(--pink);"></div>
+                        <div class="token-item-text">
+                            <h4>10% - Marketing</h4>
+                            <p>Spreading the chill across the blockchain multiverse.</p>
+                        </div>
+                    </div>
+                    <div class="token-item">
+                        <div class="token-dot" style="background: var(--yellow);"></div>
+                        <div class="token-item-text">
+                            <h4>0% Tax</h4>
+                            <p>Buy and sell freely. No hidden fees. Just chill.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meme Gallery -->
+    <section class="meme-section" id="memes">
+        <div class="section-container">
+            <h2 class="section-title reveal">MEME <span class="highlight">GALLERY</span></h2>
+            <p class="section-subtitle reveal">Different vibes, same chill alien.</p>
+            <div class="meme-gallery">
+                <!-- Meme 1: Alien with headphones -->
+                <div class="meme-card reveal">
+                    <svg class="meme-alien" viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="100" cy="85" rx="65" ry="70" fill="#39ff14"/>
+                        <ellipse cx="78" cy="78" rx="20" ry="26" fill="#000"/>
+                        <ellipse cx="122" cy="78" rx="20" ry="26" fill="#000"/>
+                        <ellipse cx="75" cy="75" rx="6" ry="8" fill="#fff" opacity="0.6"/>
+                        <ellipse cx="119" cy="75" rx="6" ry="8" fill="#fff" opacity="0.6"/>
+                        <path d="M88 118 Q100 130 112 118" stroke="#28c40e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <!-- Headphones -->
+                        <path d="M35 80 Q35 30 100 25 Q165 30 165 80" stroke="#555" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <rect x="22" y="70" width="22" height="32" rx="8" fill="#333" stroke="#555" stroke-width="2"/>
+                        <rect x="156" y="70" width="22" height="32" rx="8" fill="#333" stroke="#555" stroke-width="2"/>
+                        <rect x="25" y="75" width="6" height="10" rx="2" fill="#39ff14" opacity="0.6"/>
+                        <rect x="169" y="75" width="6" height="10" rx="2" fill="#39ff14" opacity="0.6"/>
+                        <!-- Body -->
+                        <rect x="82" y="150" width="36" height="45" rx="8" fill="#39ff14"/>
+                        <rect x="75" y="192" width="15" height="30" rx="6" fill="#39ff14"/>
+                        <rect x="110" y="192" width="15" height="30" rx="6" fill="#39ff14"/>
+                        <ellipse cx="82" cy="228" rx="14" ry="7" fill="#cc2222"/>
+                        <ellipse cx="118" cy="228" rx="14" ry="7" fill="#cc2222"/>
+                    </svg>
+                </div>
+                <!-- Meme 2: Alien with coffee -->
+                <div class="meme-card reveal">
+                    <svg class="meme-alien" viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="100" cy="85" rx="65" ry="70" fill="#39ff14"/>
+                        <ellipse cx="78" cy="78" rx="20" ry="26" fill="#000"/>
+                        <ellipse cx="122" cy="78" rx="20" ry="26" fill="#000"/>
+                        <ellipse cx="75" cy="75" rx="6" ry="8" fill="#fff" opacity="0.6"/>
+                        <ellipse cx="119" cy="75" rx="6" ry="8" fill="#fff" opacity="0.6"/>
+                        <!-- Sleepy half-closed eyes -->
+                        <line x1="60" y1="65" x2="96" y2="65" stroke="#28c40e" stroke-width="2"/>
+                        <line x1="104" y1="65" x2="140" y2="65" stroke="#28c40e" stroke-width="2"/>
+                        <path d="M88 118 Q100 128 112 118" stroke="#28c40e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <!-- Body -->
+                        <rect x="82" y="150" width="36" height="45" rx="8" fill="#39ff14"/>
+                        <!-- Arm holding coffee -->
+                        <path d="M118 170 Q140 175 148 185" fill="#39ff14" stroke="#28c40e" stroke-width="1"/>
+                        <rect x="140" y="178" width="22" height="28" rx="3" fill="#8B4513" stroke="#6B3410" stroke-width="1"/>
+                        <path d="M162 185 Q172 188 172 195 Q172 202 162 205" stroke="#6B3410" stroke-width="2" fill="none"/>
+                        <!-- Steam -->
+                        <path d="M148 175 Q145 165 150 158" stroke="#aaa" stroke-width="1.5" fill="none" opacity="0.5">
+                            <animate attributeName="d" values="M148 175 Q145 165 150 158;M148 175 Q152 165 148 158;M148 175 Q145 165 150 158" dur="2s" repeatCount="indefinite"/>
+                        </path>
+                        <path d="M155 175 Q152 165 157 158" stroke="#aaa" stroke-width="1.5" fill="none" opacity="0.5">
+                            <animate attributeName="d" values="M155 175 Q152 165 157 158;M155 175 Q159 165 155 158;M155 175 Q152 165 157 158" dur="2.5s" repeatCount="indefinite"/>
+                        </path>
+                        <!-- Legs -->
+                        <rect x="75" y="192" width="15" height="30" rx="6" fill="#39ff14"/>
+                        <rect x="110" y="192" width="15" height="30" rx="6" fill="#39ff14"/>
+                        <ellipse cx="82" cy="228" rx="14" ry="7" fill="#cc2222"/>
+                        <ellipse cx="118" cy="228" rx="14" ry="7" fill="#cc2222"/>
+                    </svg>
+                </div>
+                <!-- Meme 3: Alien with cap -->
+                <div class="meme-card reveal">
+                    <svg class="meme-alien" viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="100" cy="90" rx="65" ry="70" fill="#39ff14"/>
+                        <!-- Baseball cap -->
+                        <path d="M40 72 Q100 35 160 72 L160 55 Q100 20 40 55Z" fill="#7b2ff7"/>
+                        <path d="M155 58 Q180 65 190 78 Q185 82 160 72" fill="#7b2ff7"/>
+                        <path d="M40 65 L160 65" stroke="#6020d0" stroke-width="2"/>
+                        <!-- Eyes -->
+                        <ellipse cx="78" cy="83" rx="20" ry="26" fill="#000"/>
+                        <ellipse cx="122" cy="83" rx="20" ry="26" fill="#000"/>
+                        <ellipse cx="75" cy="80" rx="6" ry="8" fill="#fff" opacity="0.6"/>
+                        <ellipse cx="119" cy="80" rx="6" ry="8" fill="#fff" opacity="0.6"/>
+                        <!-- Smirk -->
+                        <path d="M90 120 Q100 132 120 125" stroke="#28c40e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <!-- Body -->
+                        <rect x="82" y="155" width="36" height="45" rx="8" fill="#39ff14"/>
+                        <!-- Arms in pockets -->
+                        <path d="M82 170 Q65 175 60 190 Q58 198 68 195 Q75 190 82 180" fill="#39ff14" stroke="#28c40e" stroke-width="0.5"/>
+                        <path d="M118 170 Q135 175 140 190 Q142 198 132 195 Q125 190 118 180" fill="#39ff14" stroke="#28c40e" stroke-width="0.5"/>
+                        <!-- Shorts -->
+                        <path d="M82 195 L78 225 Q82 230 92 230 L95 210 Q100 208 105 210 L108 230 Q118 230 122 225 L118 195Z" fill="#3355aa"/>
+                        <!-- Feet -->
+                        <ellipse cx="86" cy="236" rx="14" ry="7" fill="#cc2222"/>
+                        <ellipse cx="114" cy="236" rx="14" ry="7" fill="#cc2222"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section class="community" id="community">
+        <div class="section-container">
+            <h2 class="section-title reveal">JOIN THE <span class="highlight">CREW</span></h2>
+            <p class="section-subtitle reveal">Become part of the chillest community in the galaxy.</p>
+            <div class="social-grid">
+                <a href="#" class="social-card reveal">
+                    <div class="social-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                    </div>
+                    <h4>Twitter / X</h4>
+                    <p>Follow for updates</p>
+                </a>
+                <a href="#" class="social-card reveal">
+                    <div class="social-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/>
+                        </svg>
+                    </div>
+                    <h4>Discord</h4>
+                    <p>Join the mothership</p>
+                </a>
+                <a href="#" class="social-card reveal">
+                    <div class="social-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                        </svg>
+                    </div>
+                    <h4>Telegram</h4>
+                    <p>Chat with aliens</p>
+                </a>
+                <a href="#" class="social-card reveal">
+                    <div class="social-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8zm-1-4h2v2h-2v-2zm0-10h2v8h-2V6z"/>
+                        </svg>
+                    </div>
+                    <h4>DEXScreener</h4>
+                    <p>Track the chart</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer-bar">
+        <p>
+            This is a meme website. $ALIENGUY is a meme coin with no intrinsic value or expectation of financial return.
+            Any tokens, trades, or investments mentioned are purely for entertainment.
+            NEVER invest money you can't afford to lose. No financial advice here&mdash;just intergalactic vibes!
+        </p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">
+            <svg width="30" height="30" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="100" cy="100" rx="75" ry="80" fill="#39ff14"/>
+                <ellipse cx="75" cy="90" rx="20" ry="26" fill="#000"/>
+                <ellipse cx="125" cy="90" rx="20" ry="26" fill="#000"/>
+                <ellipse cx="75" cy="88" rx="7" ry="9" fill="#fff" opacity="0.7"/>
+                <ellipse cx="125" cy="88" rx="7" ry="9" fill="#fff" opacity="0.7"/>
+                <path d="M85 130 Q100 142 115 130" stroke="#2ecc40" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+            <span class="footer-logo-text">ALIEN GUY</span>
+        </div>
+        <p>&copy; 2025 Alien Guy. All rights reserved across the multiverse.</p>
+        <div class="footer-links">
+            <a href="#">Twitter</a>
+            <a href="#">Telegram</a>
+            <a href="#">Discord</a>
+            <a href="#">DEXScreener</a>
+        </div>
+    </footer>
+
+    <!-- Cursor trail element -->
+    <div class="cursor-trail" id="cursorTrail"></div>
+
+    <script>
+        // ===== STARS GENERATION =====
+        (function generateStars() {
+            const starsContainer = document.getElementById('stars');
+            const count = 150;
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                const size = Math.random() * 3 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+                star.style.animationDelay = Math.random() * 5 + 's';
+                starsContainer.appendChild(star);
+            }
+        })();
+
+        // ===== NAVBAR SCROLL =====
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ===== MOBILE MENU =====
+        document.getElementById('mobileToggle').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // ===== COPY CONTRACT ADDRESS =====
+        function copyAddress() {
+            const address = 'ALi3NgUy...ChILLpump';
+            navigator.clipboard.writeText(address).then(function() {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'COPIED!';
+                btn.style.background = '#7b2ff7';
+                btn.style.color = 'white';
+                setTimeout(function() {
+                    btn.textContent = 'COPY';
+                    btn.style.background = '';
+                    btn.style.color = '';
+                }, 2000);
+            });
+        }
+
+        // ===== SCROLL REVEAL =====
+        function revealOnScroll() {
+            const elements = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            elements.forEach(function(el) {
+                const top = el.getBoundingClientRect().top;
+                if (top < windowHeight - 80) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // ===== CURSOR GLOW TRAIL =====
+        (function cursorTrail() {
+            const trail = document.getElementById('cursorTrail');
+            let mouseX = 0, mouseY = 0;
+            let trailX = 0, trailY = 0;
+
+            document.addEventListener('mousemove', function(e) {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                trail.style.opacity = '1';
+            });
+
+            document.addEventListener('mouseleave', function() {
+                trail.style.opacity = '0';
+            });
+
+            function animate() {
+                trailX += (mouseX - trailX) * 0.15;
+                trailY += (mouseY - trailY) * 0.15;
+                trail.style.left = trailX + 'px';
+                trail.style.top = trailY + 'px';
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
